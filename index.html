@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a recipe using ingredients you already have and save it for later.">
+  <link rel="icon" href="assets/images/chickpea-salad.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+  <title>Ingredient Search | Pantry Picks</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="site-layout">
+    <header class="site-header">
+      <div class="site-header-content">
+        <a class="site-name" href="#search">Pantry Picks</a>
+        <nav class="site-navigation" aria-label="Main navigation">
+          <a href="#search" aria-current="page">Search</a>
+          <a href="#saved">Saved</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <section id="search" class="search-panel" aria-labelledby="search-title">
+        <h1 id="search-title" tabindex="-1">What’s in your kitchen?</h1>
+        <p>Add the ingredients you have on hand.</p>
+
+        <form id="ingredient-form" class="ingredient-form">
+          <label for="ingredient-input">Search ingredients</label>
+          <div class="input-group">
+            <input id="ingredient-input" type="search" placeholder="e.g. chickpeas" maxlength="60" autocomplete="off" aria-describedby="ingredient-help">
+            <button class="button secondary-button" id="add-ingredient" type="button">Add</button>
+          </div>
+          <p id="ingredient-help" class="field-help">Type an ingredient or choose one below.</p>
+
+          <fieldset class="ingredient-suggestions">
+            <legend>Suggested ingredients</legend>
+            <div class="suggestion-list">
+              <button class="ingredient-chip" type="button" aria-pressed="false" data-ingredient="chickpeas">Chickpeas</button>
+              <button class="ingredient-chip" type="button" aria-pressed="false" data-ingredient="spinach">Spinach</button>
+              <button class="ingredient-chip" type="button" aria-pressed="false" data-ingredient="lemon">Lemon</button>
+            </div>
+          </fieldset>
+
+          <p id="ingredient-status" class="field-help" role="status">Selected ingredients appear here.</p>
+          <ul id="selected-ingredients" class="selected-ingredients" aria-label="Selected ingredients"></ul>
+          <button class="button primary-button find-button" id="find-recipes" type="submit" disabled>Find recipes</button>
+        </form>
+        <noscript><p>Enable JavaScript to search for recipes and save them.</p></noscript>
+      </section>
+
+      <section id="results" aria-labelledby="results-title" hidden>
+        <h1 id="results-title" tabindex="-1">Recipe results</h1>
+        <p id="result-ingredients"></p>
+        <a class="button secondary-button" href="#search">Edit ingredients</a>
+
+        <div class="recipe-grid" id="matching-recipes">
+          <article class="recipe-card">
+            <a href="#recipe">
+              <img src="assets/images/chickpea-salad.png" width="582" height="264" alt="Illustration of a bowl of chickpeas and spinach with a slice of lemon">
+              <div class="recipe-card-text">
+                <h2>Lemon Chickpea and Spinach Salad</h2>
+                <p>15 min · Uses all 3 required ingredients</p>
+              </div>
+            </a>
+          </article>
+        </div>
+        <p class="empty-message" id="no-matches" hidden></p>
+      </section>
+
+      <section id="recipe" aria-labelledby="recipe-title" hidden>
+        <a class="back-link" id="recipe-back-link" href="#results">Back to recipe results</a>
+        <div class="recipe-intro">
+          <img src="assets/images/chickpea-salad.png" width="582" height="264" alt="Illustration of a bowl of chickpeas and spinach with a slice of lemon">
+          <div class="recipe-summary">
+            <h1 id="recipe-title" tabindex="-1">Lemon Chickpea and Spinach Salad</h1>
+            <p>15 min · 2 servings</p>
+            <button class="button primary-button" id="save-recipe" type="button" aria-pressed="false">Save recipe</button>
+            <p id="save-status" class="field-help" role="status"></p>
+          </div>
+        </div>
+
+        <div class="recipe-instructions">
+          <section aria-labelledby="ingredients-title">
+            <h2 id="ingredients-title">Ingredients</h2>
+            <ul>
+              <li>1 can chickpeas, drained</li>
+              <li>2 cups baby spinach</li>
+              <li>1 lemon</li>
+            </ul>
+            <h3>Pantry staples</h3>
+            <ul>
+              <li>1 tablespoon olive oil</li>
+              <li>Salt and pepper, to taste</li>
+            </ul>
+          </section>
+          <section aria-labelledby="instructions-title">
+            <h2 id="instructions-title">Instructions</h2>
+            <ol>
+              <li>Rinse and drain the chickpeas. Roughly chop the spinach and add both to a bowl.</li>
+              <li>Squeeze in the lemon juice. Add the olive oil, toss, and season with salt and pepper.</li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <section id="saved" aria-labelledby="saved-title" hidden>
+        <h1 id="saved-title" tabindex="-1">Saved recipes</h1>
+        <div id="saved-empty">
+          <p>Recipes you save will appear here.</p>
+          <a class="button secondary-button" href="#search">Find a recipe</a>
+        </div>
+        <div id="saved-recipes" hidden>
+          <p>1 saved recipe</p>
+          <div class="recipe-grid">
+            <article class="recipe-card">
+              <a href="#saved-recipe">
+                <img src="assets/images/chickpea-salad.png" width="582" height="264" alt="Illustration of a bowl of chickpeas and spinach with a slice of lemon">
+                <div class="recipe-card-text">
+                  <h2>Lemon Chickpea and Spinach Salad</h2>
+                  <p>15 min · Saved</p>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

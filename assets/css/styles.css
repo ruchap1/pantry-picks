@@ -1,0 +1,401 @@
+:root {
+  --cream: #faf7f0;
+  --white: #fff;
+  --pine: #285943;
+  --pine-dark: #1d4232;
+  --charcoal: #212721;
+  --soft-green: #e5f0e7;
+  --muted: #4d574f;
+  --input-border: #758077;
+  --line: #d7ded6;
+  --focus: #1b563c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none;
+}
+
+html {
+  scroll-padding-bottom: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font: 1rem / 1.5 "Avenir Next", Avenir, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.7rem;
+}
+
+h1,
+h2,
+.site-name {
+  color: var(--pine);
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: 1.85rem;
+  line-height: 1.18;
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--pine);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: 0.65rem 1rem;
+  background: var(--white);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-layout {
+  min-height: 100vh;
+  padding-bottom: 5rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-content,
+.main-content {
+  width: min(100%, 66rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.site-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3.75rem;
+}
+
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.45rem;
+  text-decoration: none;
+}
+
+.site-navigation {
+  position: fixed;
+  z-index: 1;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem max(0.4rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+.site-navigation a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-navigation a[aria-current="page"],
+.site-navigation a:hover,
+.site-navigation a:focus-visible {
+  background: var(--soft-green);
+}
+
+.main-content {
+  padding-block: 1.65rem 2rem;
+}
+
+.search-panel {
+  max-width: 35rem;
+  margin-inline: auto;
+}
+
+.ingredient-form {
+  margin-top: 1.35rem;
+}
+
+.ingredient-form label,
+.ingredient-suggestions legend {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+.input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.input-group input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: 0.45rem;
+  background: var(--white);
+  color: var(--charcoal);
+  font: inherit;
+}
+
+.input-group input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.field-help,
+.recipe-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.field-help {
+  margin-top: 0.45rem;
+}
+
+.ingredient-suggestions {
+  min-width: 0;
+  margin: 1.35rem 0 0.9rem;
+  padding: 0;
+  border: 0;
+}
+
+.suggestion-list,
+.selected-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.selected-ingredients {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.selected-ingredients li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#result-ingredients {
+  overflow-wrap: anywhere;
+}
+
+.ingredient-chip,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--pine);
+  background: var(--white);
+  color: var(--pine);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ingredient-chip {
+  max-width: 100%;
+  border-radius: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.ingredient-chip[aria-pressed="true"],
+.ingredient-chip:hover,
+.ingredient-chip:focus-visible,
+.selected-ingredient {
+  background: var(--soft-green);
+}
+
+.button {
+  border-radius: 0.45rem;
+}
+
+.primary-button {
+  background: var(--pine);
+  color: var(--white);
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background: var(--pine-dark);
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible,
+.primary-button[aria-pressed="true"] {
+  background: var(--soft-green);
+  color: var(--pine);
+}
+
+.primary-button:disabled {
+  border-color: var(--input-border);
+  background: var(--soft-green);
+  color: var(--muted);
+  cursor: default;
+}
+
+.find-button {
+  width: 100%;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 22rem));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.recipe-card,
+.recipe-intro img {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--white);
+}
+
+.recipe-card a {
+  display: block;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+}
+
+.recipe-card a:is(:hover, :focus-visible) h2 {
+  text-decoration: underline;
+}
+
+.recipe-card img,
+.recipe-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.42rem;
+}
+
+.recipe-card-text {
+  padding: 0.85rem 0.5rem 0.35rem;
+}
+
+.recipe-card p,
+.recipe-card h2 {
+  margin-bottom: 0.4rem;
+}
+
+.recipe-intro,
+.recipe-instructions {
+  display: grid;
+  gap: 1rem;
+}
+
+.recipe-instructions,
+.empty-message {
+  margin-top: 1.4rem;
+}
+
+.recipe-instructions :is(ul, ol) {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.4rem;
+}
+
+.recipe-instructions li + li {
+  margin-top: 0.35rem;
+}
+
+@media (min-width: 44rem) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+
+  .site-layout {
+    padding-bottom: 0;
+  }
+
+  .site-header-content,
+  .main-content {
+    padding-inline: 2rem;
+  }
+
+  .site-navigation {
+    position: static;
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .site-navigation a {
+    min-width: 5rem;
+    padding-inline: 1rem;
+  }
+
+  .main-content {
+    padding-block: 2.6rem;
+  }
+
+  .search-panel {
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--white);
+  }
+
+  .recipe-intro,
+  .recipe-instructions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
