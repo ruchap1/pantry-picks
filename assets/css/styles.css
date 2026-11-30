@@ -323,6 +323,9 @@ a {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 61%;
   border-radius: 0.42rem;
 }
 
